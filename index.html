@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mine-problemer · Issues</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #e6edf3;
+      background-color: #0d1117;
+    }
+
+    /* ── Header ── */
+    header {
+      background-color: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header svg { fill: #e6edf3; flex-shrink: 0; }
+
+    header .repo-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    header .repo-name:hover { text-decoration: underline; }
+
+    header .separator { color: #8b949e; font-size: 18px; font-weight: 300; }
+
+    /* ── Main content ── */
+    main {
+      max-width: 1012px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    /* ── Tab bar ── */
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid #30363d;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #8b949e;
+      border-bottom: 2px solid transparent;
+      cursor: default;
+      user-select: none;
+    }
+
+    .tab.active {
+      color: #e6edf3;
+      border-bottom-color: #f78166;
+      font-weight: 600;
+    }
+
+    .tab svg { fill: currentColor; }
+
+    .tab .count-badge {
+      background-color: #30363d;
+      color: #e6edf3;
+      border-radius: 10px;
+      padding: 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* ── Issue count card ── */
+    .issue-card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .issue-card svg {
+      fill: #8b949e;
+      margin-bottom: 16px;
+    }
+
+    .issue-card .big-number {
+      font-size: 56px;
+      font-weight: 700;
+      color: #e6edf3;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .issue-card .label {
+      font-size: 20px;
+      color: #8b949e;
+      margin-bottom: 4px;
+    }
+
+    .issue-card .sub-label {
+      font-size: 14px;
+      color: #6e7681;
+    }
+
+    .issue-card .loading {
+      font-size: 18px;
+      color: #8b949e;
+    }
+
+    .issue-card .error {
+      font-size: 16px;
+      color: #f85149;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      color: #6e7681;
+      font-size: 12px;
+      margin-top: 40px;
+      padding-bottom: 24px;
+    }
+
+    footer a { color: #58a6ff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- GitHub Octocat mark -->
+    <svg height="32" viewBox="0 0 16 16" width="32" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+               0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+               -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+               .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+               -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27
+               .68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12
+               .51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48
+               0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+
+    <a class="repo-name" href="https://github.com/t0m0t0w/mine-problemer" target="_blank" rel="noopener">
+      t0m0t0w / mine-problemer
+    </a>
+  </header>
+
+  <main>
+    <!-- Tab bar (visual only, Issues tab active) -->
+    <nav class="tab-bar" aria-label="Repository tabs">
+      <div class="tab">
+        <!-- Code icon -->
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.72 3.22a.75.75 0 011.06 1.06L2.06 8l3.72 3.72a.75.75 0 11-1.06
+                   1.06L.47 8.53a.75.75 0 010-1.06l4.25-4.25zm6.56 0a.75.75 0 000
+                   1.06L15.06 8l-3.78 3.72a.75.75 0 101.06 1.06l4.25-4.25a.75.75 0
+                   000-1.06L11.28 3.22z"/>
+        </svg>
+        Code
+      </div>
+
+      <div class="tab active" aria-current="page">
+        <!-- Issues icon -->
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+          <path fill-rule="evenodd" d="M8 0a8 8 0 100 16A8 8 0 008 0zM1.5 8a6.5 6.5
+                   0 1113 0 6.5 6.5 0 01-13 0z"/>
+        </svg>
+        Issues
+        <span class="count-badge" id="tab-count" aria-label="issue count">…</span>
+      </div>
+
+      <div class="tab">
+        <!-- Pull requests icon -->
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25
+                   0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100
+                   1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251
+                   0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011
+                   1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75
+                   0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"/>
+        </svg>
+        Pull requests
+      </div>
+    </nav>
+
+    <!-- Issue count card -->
+    <div class="issue-card">
+      <svg width="40" height="40" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+        <path fill-rule="evenodd" d="M8 0a8 8 0 100 16A8 8 0 008 0zM1.5 8a6.5 6.5
+                 0 1113 0 6.5 6.5 0 01-13 0z"/>
+      </svg>
+      <div id="count-display" class="loading">Loading…</div>
+      <p class="sub-label">in <strong>t0m0t0w/mine-problemer</strong></p>
+    </div>
+  </main>
+
+  <footer>
+    Data fetched from the
+    <a href="https://docs.github.com/en/rest/repos/repos" target="_blank" rel="noopener">GitHub REST API</a>
+  </footer>
+
+  <script>
+    (async () => {
+      const owner = 't0m0t0w';
+      const repo  = 'mine-problemer';
+      const url   = `https://api.github.com/repos/${owner}/${repo}`;
+
+      const tabBadge     = document.getElementById('tab-count');
+      const countDisplay = document.getElementById('count-display');
+
+      try {
+        const res = await fetch(url, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+
+        if (!res.ok) throw new Error(`GitHub API responded with ${res.status}`);
+
+        const data = await res.json();
+        const count = data.open_issues_count ?? 0;
+
+        tabBadge.textContent = count;
+
+        const numEl = document.createElement('div');
+        numEl.className = 'big-number';
+        numEl.textContent = count;
+
+        const labelEl = document.createElement('p');
+        labelEl.className = 'label';
+        labelEl.textContent = `open issue${count === 1 ? '' : 's'}`;
+
+        countDisplay.replaceChildren(numEl, labelEl);
+
+      } catch (err) {
+        tabBadge.textContent = '!';
+
+        const errP = document.createElement('p');
+        errP.className = 'error';
+        errP.textContent = 'Could not load issue count.';
+
+        const small = document.createElement('small');
+        small.textContent = err.message;
+        errP.appendChild(document.createElement('br'));
+        errP.appendChild(small);
+
+        countDisplay.replaceChildren(errP);
+      }
+    })();
+  </script>
+
+</body>
+</html>
